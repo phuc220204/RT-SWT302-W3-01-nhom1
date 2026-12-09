@@ -21,15 +21,15 @@ SÀNG LỌC VÒNG 1 (tiêu đề + abstract)                            n = 287
         ▼
 TÌM TOÀN VĂN (INCLUDE 4 + Unsure 28)                            n = 32
         │
-        ├── Chưa lấy được toàn văn (đang chờ, chưa gán EC-A)     n = 12
-        │     10 bài IEEE/ACM/Springer đóng (đã xin cô) · 2 bài ScienceDirect chờ xác minh captcha
+        ├── Chưa lấy được toàn văn (đang chờ, chưa gán EC-A)     n = 10
+        │     10 bài IEEE/ACM/Springer/chương sách đóng (đã xin cô)
         ▼
-ĐÁNH GIÁ TOÀN VĂN (vòng 2)                                      n = 20
+ĐÁNH GIÁ TOÀN VĂN (vòng 2)                                      n = 22
         │
         ├── Loại vòng 2                                          n = 14
         │     IC-P 10 · IC-I 2 · IC-T 1 · EC-O 1
         ▼
-INCLUDE sau vòng 2 (chưa tính snowball)                         n = 6
+INCLUDE sau vòng 2 (chưa tính snowball)                         n = 8
 ```
 
 | Bước | Số | Ghi chú |
@@ -38,9 +38,9 @@ INCLUDE sau vòng 2 (chưa tính snowball)                         n = 6
 | Sau bỏ trùng | 287 | loại 47 trùng |
 | Loại vòng 1 | 255 | theo mã IC/EC ở `02_after_screening_v1.csv` |
 | Tìm toàn văn | 32 | INCLUDE 4 + Unsure 28 |
-| Chưa có toàn văn | 12 | `v2_decision = Unsure`; danh sách ở `search-log.md` |
-| Đánh giá toàn văn | 20 | PDF trong `papers/` |
+| Chưa có toàn văn | 10 | `v2_decision = Unsure`; danh sách ở `search-log.md` |
+| Đánh giá toàn văn | 22 | PDF trong `papers/` |
 | Loại vòng 2 | 14 | theo mã IC/EC ở `03_final_included.csv` |
-| **INCLUDE** | **6** | R002, R005, R006, R050, R122, R232 |
+| **INCLUDE** | **8** | R002, R005, R006, R010, R015, R050, R122, R232 |
 
 Snowballing (V3) chưa làm; sẽ thêm nhánh snowball-back / snowball-fwd vào sơ đồ này sau khi chọn seed.

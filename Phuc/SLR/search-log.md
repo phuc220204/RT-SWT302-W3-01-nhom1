@@ -35,16 +35,14 @@
 
 ### Toàn văn (Bước 5) → 03_final_included.csv
 
-32 bản ghi INCLUDE/Unsure ở vòng 1 được tìm toàn văn ngày 2026-12-10. Lấy được 20 bài (PDF trong `papers/`), qua OpenAlex (open access), arXiv, trang nhà xuất bản (ACM, MDPI, TechScience, ZeusPress, Nature, CEUR, IEEE Access), kho NTNU và trang tạp chí. Bài R002 dùng bản preprint arXiv 2506.16899 của chính bài ISI 2025.
+32 bản ghi INCLUDE/Unsure ở vòng 1 được tìm toàn văn ngày 2026-12-10. Lấy được 22 bài (PDF trong `papers/`), qua OpenAlex (open access), arXiv, trang nhà xuất bản (ACM, MDPI, TechScience, ZeusPress, Nature, CEUR, IEEE Access, ScienceDirect), kho NTNU và trang tạp chí. Bài R002 dùng bản preprint arXiv 2506.16899 của chính bài ISI 2025.
 
-Chưa lấy được 12 bài (`DOI | các cách đã thử | ngày`):
+Chưa lấy được 10 bài (`DOI | các cách đã thử | ngày`):
 
 | record_id | DOI | Các cách đã thử | Ngày |
 |---|---|---|---|
 | R007 | 10.1145/3319008.3319011 | OpenAlex OA; Semantic Scholar; arXiv theo tiêu đề; ACM DL (đóng); đã xin cô qua email | 2026-12-10 |
 | R008 | 10.1109/icbase70763.2026.11619421 | OpenAlex OA; Semantic Scholar; arXiv; IEEE Xplore (không có quyền truy cập); đã xin cô | 2026-12-10 |
-| R010 | 10.1016/j.infsof.2026.108213 | OpenAlex (hybrid OA); ScienceDirect yêu cầu xác minh captcha, chưa tải | 2026-12-10 |
-| R015 | 10.1016/j.array.2026.101061 | OpenAlex (gold OA); ScienceDirect yêu cầu xác minh captcha, chưa tải | 2026-12-10 |
 | R073 | 10.1007/978-3-030-34339-2_11 | OpenAlex OA; Semantic Scholar; arXiv; Springer (đóng); đã xin cô | 2026-12-10 |
 | R096 | 10.1109/icspis68676.2025.11551686 | OpenAlex OA; Semantic Scholar; arXiv; IEEE Xplore (không có quyền truy cập); đã xin cô | 2026-12-10 |
 | R141 | 10.1109/llm4code66737.2025.00008 | OpenAlex OA; Semantic Scholar; arXiv; IEEE Xplore (không có quyền truy cập); đã xin cô | 2026-12-10 |
@@ -58,6 +56,6 @@ Các bài này để `v2_decision = Unsure` trong 03, chưa gán EC-A. Khi có P
 
 ### Lọc vòng 2 (toàn văn)
 
-- 20 bài đã đọc toàn văn: INCLUDE 6, EXCLUDE 14 (IC-P 10, IC-I 2, IC-T 1, EC-O 1). 12 bài chưa có toàn văn để Unsure.
+- 22 bài đã đọc toàn văn: INCLUDE 8, EXCLUDE 14 (IC-P 10, IC-I 2, IC-T 1, EC-O 1). 10 bài chưa có toàn văn để Unsure.
 - `near_rq` = số yếu tố khớp trong 4: P (OWASP Benchmark v1.2, Java), I (SpotBugs + FindSecBugs được đánh giá), C (Semgrep được đánh giá), O (có precision/recall/F1 hoặc TPR/FPR). Bài chưa đọc để trống.
 - R016 (preprint arXiv, khớp 3/4) bị loại theo IC-T nhưng đưa vào danh sách ứng viên phản chứng.
