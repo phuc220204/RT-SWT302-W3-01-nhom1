@@ -31,4 +31,4 @@
 - Tổng 287 bản ghi: INCLUDE 4, Unsure 28, EXCLUDE 255.
 - EXCLUDE theo mã: IC-T 111, IC-P 93, IC-I 25, IC-L 8, EC-O 7, EC-N 7, EC-D 2, EC-S 2.
 - Unsure: bản ghi thiếu abstract, hoặc abstract chưa nêu rõ dataset (OWASP Benchmark) hay công cụ (SpotBugs + FindSecBugs, Semgrep); preprint khớp đủ P/I/O cũng để Unsure. Các bản ghi INCLUDE và Unsure sang Bước 5 (lấy toàn văn).
-- Bản có tô màu và phân loại theo mã: `02_after_screening_v1.xlsx` (cùng dữ liệu với file .csv).
+- Bản có tô màu theo quyết định vòng 1 là `02_after_screening_v1.xlsx` (cùng dữ liệu với file .csv).
