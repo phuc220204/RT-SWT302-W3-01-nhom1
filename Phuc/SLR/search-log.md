@@ -43,20 +43,19 @@
 
 ### Toàn văn (Bước 5) → 03_final_included.csv
 
-29 bản ghi INCLUDE ở vòng 1 được tìm toàn văn ngày 2026-12-10. Lấy được 23 bài (PDF trong `papers/`) từ OpenAlex, arXiv, trang nhà xuất bản (ACM, MDPI, TechScience, ZeusPress, Nature, CEUR, IEEE Access, ScienceDirect), kho NVA (Na Uy), kho KU Leuven, kho đại học Mälardalen và trang tạp chí. R002 dùng bản preprint arXiv 2506.16899 của chính bài ISI 2025.
+29 bản ghi INCLUDE ở vòng 1 được tìm toàn văn ngày 2026-12-10. Lấy được 24 bài (PDF trong `papers/`) từ OpenAlex, arXiv, trang nhà xuất bản (ACM, MDPI, TechScience, ZeusPress, Nature, CEUR, IEEE Access, ScienceDirect), kho NVA (Na Uy), kho KU Leuven, kho đại học Mälardalen, eScholarship (đại học California) và trang tạp chí. R002 dùng bản preprint arXiv 2506.16899 của chính bài ISI 2025.
 
 R007 đọc miễn phí được trên ACM Digital Library (lúc đầu OpenAlex báo closed).
 
-Đã gửi mail nhờ cô hỗ trợ ngày 2026-12-10. Kiểm tra Drive của cô cùng ngày: chưa có bài nào trong 6 bài dưới đây.
+Đã gửi mail nhờ cô hỗ trợ ngày 2026-12-10. Kiểm tra Drive của cô cùng ngày: chưa có bài nào trong 5 bài dưới đây.
 
-Chưa lấy được 6 bài (`DOI | các cách đã thử | ngày`):
+Chưa lấy được 5 bài (`DOI | các cách đã thử | ngày`):
 
 | record_id | DOI | Các cách đã thử | Ngày |
 |---|---|---|---|
 | R008 | 10.1109/icbase70763.2026.11619421 | OpenAlex (closed); Semantic Scholar (closed); arXiv theo tiêu đề; IEEE (không có quyền truy cập) | 2026-12-10 |
 | R073 | 10.1007/978-3-030-34339-2_11 | OpenAlex (closed); Semantic Scholar (không có PDF); arXiv theo tiêu đề; Springer (chỉ có abstract) | 2026-12-10 |
 | R096 | 10.1109/icspis68676.2025.11551686 | OpenAlex (closed); Semantic Scholar (closed); arXiv theo tiêu đề; IEEE (không có quyền truy cập) | 2026-12-10 |
-| R141 | 10.1109/llm4code66737.2025.00008 | OpenAlex (closed); Semantic Scholar (closed); arXiv theo tiêu đề; IEEE (không có quyền truy cập); eScholarship (có bản ghi, trang không mở được) | 2026-12-10 |
 | R217 | 10.1109/icast68191.2025.11300153 | OpenAlex (closed); Semantic Scholar (không có PDF); arXiv theo tiêu đề; IEEE (không có quyền truy cập) | 2026-12-10 |
 | R304 | 10.1007/978-3-032-11539-3_7 | arXiv theo tiêu đề; Springer (chỉ có abstract) | 2026-12-10 |
 
@@ -66,21 +65,32 @@ Các bài này tạm gán EC-A ở vòng 2. Có PDF sẽ đọc và xét lại.
 
 ### Lọc vòng 2 (toàn văn)
 
-- 23 bài đã xét trên toàn văn, tập trung vào phần phương pháp, dữ liệu và kết quả; số trang dẫn chứng ghi ở cột `v2_reason`. INCLUDE 8, EXCLUDE 15 (IC-P 13, IC-I 1, EC-O 1). 6 bài chưa có toàn văn tạm EXCLUDE theo EC-A.
-- `near_rq` = số yếu tố PICO của RQ mà bài khớp, chỉ chấm cho bài INCLUDE:
+- 24 bài đã xét trên toàn văn, tập trung vào phần phương pháp, dữ liệu và kết quả; số trang dẫn chứng ghi ở cột `v2_reason`. INCLUDE 8, EXCLUDE 16 (IC-P 13, IC-I 2, EC-O 1). 5 bài chưa có toàn văn tạm EXCLUDE theo EC-A.
+- `near_rq` ghi chi tiết bài khớp phần nào trong PICO của RQ, chỉ chấm cho bài INCLUDE:
 
-| record_id | P: OWASP Benchmark v1.2 (Java) | I: SpotBugs + FindSecBugs | C: Semgrep | O: precision/recall/F1 hoặc TPR/FPR | near_rq |
+| record_id | P: OWASP Benchmark v1.2 (Java) | I: SpotBugs + FindSecBugs | C: Semgrep | O: precision, recall, F1 | Khớp |
 |---|---|---|---|---|---|
-| R006 (seed) | có | có | có | có | 4/4 |
-| R010 | có | có | có | có | 4/4 |
-| R005 | có | có | không | có | 3/4 |
-| R050 | có | có | không | có | 3/4 |
-| R015 | có | không (công cụ không có dự đoán dương nào) | có | có | 3/4 |
-| R122 | có | không | có | có | 3/4 |
-| R232 | có | không | có | có | 3/4 |
-| R002 | có | có (chỉ làm nguồn cảnh báo) | không | không (không báo riêng cho công cụ) | 2/4 |
+| R006 (seed) | có, OWASP Benchmark 2.740 ca (tr.3–4) | có, SpotBugs 4.7.0 + FindSecBugs 1.12.0 (tr.3) | có, Semgrep 0.108.0, không ghi dùng p/java (tr.3) | có, precision, recall, F1 (Hình 3, tr.5) | 4/4 |
+| R010 | có, OWASP Benchmark v1.2, 2.740 ca (tr.5) | có, FindSecBugs, không ghi phiên bản (tr.7) | có, Semgrep, không ghi bộ luật (tr.6) | có, precision, recall, F1 (Bảng 4, tr.17) | 4/4 |
+| R005 | có, OWASP Benchmark v1.2, 2.740 ca (tr.3, tr.9) | có, SpotBugs 4.1.4 + FindSecBugs 1.10.1 (tr.10) | không có Semgrep | có một phần, chỉ TPR (tức recall) và FPR trên biểu đồ (tr.5) | 3/4 |
+| R050 | có, OWASP Benchmark 2.740 ca (tr.4) | có, SpotBugs + FindSecBugs 1.13.0 (tr.19) | không có Semgrep | có, precision, recall, F1 (Bảng 12, tr.19) | 3/4 |
+| R015 | có, OWASP Benchmark, chấm trên 393 ca của tập test (tr.4–6) | không tính, SpotBugs/FindSecBugs không ra cảnh báo nào (tr.5–6) | có, Semgrep (tr.4) | có, precision, recall, F1 (Bảng 7, tr.6) | 3/4 |
+| R122 | có, OWASP Benchmark v1.2, 2.740 ca (tr.9) | không có SpotBugs | có, Semgrep 1.177.0, bộ luật p/owasp-top-ten (tr.10) | có, precision, recall, F1, FPR (Bảng 6, tr.11) | 3/4 |
+| R141 | có, OWASP Benchmark v1.2, 2.740 ca (tr.3) | không có SpotBugs | có, Semgrep, không ghi bộ luật (tr.3–4) | có, TPR (tức recall), FPR, F1 (Bảng III, tr.6) | 3/4 |
+| R232 | có, OWASP Benchmark v1.2, 2.740 ca (tr.6) | không có SpotBugs | có, Semgrep 1.145.0, luật mặc định (tr.6) | có, precision, recall, F1, FPR (Bảng 2, tr.11) | 3/4 |
 
-- Bài khớp 4/4: R006 và R010, hai bài cho kết quả ngược chiều về F1 (R006: SpotBugs + FindSecBugs 82,8%, Semgrep 79,8%; R010: FindSecBugs 0,56, Semgrep 0,66).
+- R002 bị loại theo IC-I, cùng lý do với R307: SpotBugs + FindSecBugs chỉ sinh cảnh báo để LLM lọc, bài không đánh giá riêng công cụ.
+
+Kết quả của hai công cụ trên OWASP Benchmark ở các bài INCLUDE (F1; R005 chỉ có biểu đồ nên không ghi):
+
+| | R006 | R010 | R050 | R015 (393 ca) | R122 | R141 | R232 |
+|---|---|---|---|---|---|---|---|
+| SpotBugs + FindSecBugs | 82,8% | 56% | 77% | – | – | – | – |
+| Semgrep | 79,8% | 66% | – | 76,2% | 67,9% | 74,2% | 69,4% |
+
+- R010 cho kết quả ngược với R006, nhưng không so thẳng được: precision 0,42 và recall 0,81 trên 1.415 ca lỗi suy ra khoảng 1.583 cảnh báo sai, vượt 1.325 ca an toàn, nên bài không đếm theo từng ca.
+- R050: Bảng 12 ghi TPR 0,97 nhưng Recall 0,85. Tính lại từ bảng từng CWE (tr.21–31) ra precision 0,68, recall 0,97, F1 0,80.
+- Cách đếm, phiên bản và bộ luật Semgrep khác nhau giữa các bài. Không bài INCLUDE nào ghi dùng bộ luật `p/java`.
 
 ### Snowball (Bước 8) — 2026-12-10
 
@@ -95,12 +105,11 @@ Seed: R006, Li và cộng sự 2023, *Comparison and Evaluation on Static Applic
 - Tiến: Semantic Scholar 93 bài và OpenAlex 116 bài, gộp và bỏ trùng còn 121.
 - Bỏ các bài đã có trong 01 (lùi 4, tiến 28), bài trước 2018 và bài có tiêu đề không liên quan. Bài mới là R335–R365, `source` = `snowball-back` hoặc `snowball-fwd`.
 - Vòng 1: 31 bài mới, INCLUDE 4, EXCLUDE 27 (IC-P 16, IC-T 10, IC-L 1).
-- Vòng 2: R337 và R345 bị loại theo IC-P. R342 và R355 chưa có toàn văn, tạm EXCLUDE theo EC-A. Vì vậy "số include cuối" có thể tăng khi đọc được hai bài này.
+- Vòng 2: R337 và R345 bị loại theo IC-P. R342 bị loại theo IC-P sau khi đọc bản SSRN. R355 chưa có toàn văn, tạm EXCLUDE theo EC-A, nên "số include cuối" có thể tăng khi đọc được bài này.
 - R364 (luận văn, chạy Semgrep và SpotBugs + FindSecBugs trên OWASP Benchmark v1.2) bị loại theo IC-T nhưng đưa vào danh sách ứng viên phản chứng.
 
 | record_id | DOI | Các cách đã thử | Ngày |
 |---|---|---|---|
-| R342 | 10.1016/j.jss.2026.113202 | OpenAlex (bản mở trên SSRN, trang không mở được); ScienceDirect (captcha); arXiv theo tiêu đề | 2026-12-10 |
 | R355 | 10.1109/dessert65323.2024.11122171 | OpenAlex (closed); Semantic Scholar (không có PDF) | 2026-12-10 |
 
 ### Tổng hợp
@@ -108,6 +117,6 @@ Seed: R006, Li và cộng sự 2023, *Comparison and Evaluation on Static Applic
 | | Tổng | INCLUDE | EXCLUDE |
 |---|---|---|---|
 | Vòng 1 (`02_after_screening_v1.csv`, sheet V1) | 318 | 33 | 285 |
-| Vòng 2 (`03_final_included.csv`, sheet V2) | 33 | 8 | 25 (17 bài đã đọc, 8 bài EC-A) |
+| Vòng 2 (`03_final_included.csv`, sheet V2) | 33 | 8 | 25 (19 bài đã đọc, 6 bài EC-A) |
 
-Danh sách paper FINAL: R002, R005, R006, R010, R015, R050, R122, R232.
+Danh sách paper FINAL: R005, R006, R010, R015, R050, R122, R141, R232.

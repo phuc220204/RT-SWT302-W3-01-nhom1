@@ -23,12 +23,12 @@ VÒNG 1: tiêu đề + abstract               n = 287        VÒNG 1: tiêu đ�
         ▼                                                      ▼
 TÌM TOÀN VĂN (INCLUDE vòng 1)            n = 29         TÌM TOÀN VĂN (INCLUDE vòng 1)       n = 4
         │                                                      │
-        ├── Không lấy được PDF (EC-A)    n = 6                 ├── Không lấy được PDF (EC-A) n = 2
+        ├── Không lấy được PDF (EC-A)    n = 5                 ├── Không lấy được PDF (EC-A) n = 1
         ▼                                                      ▼
-VÒNG 2: đọc PDF                          n = 23         VÒNG 2: đọc PDF                     n = 2
+VÒNG 2: đọc PDF                          n = 24         VÒNG 2: đọc PDF                     n = 3
         │                                                      │
-        ├── EXCLUDE                      n = 15                ├── EXCLUDE                  n = 2
-        │     IC-P 13 · IC-I 1 · EC-O 1                        │     IC-P 2
+        ├── EXCLUDE                      n = 16                ├── EXCLUDE                  n = 3
+        │     IC-P 13 · IC-I 2 · EC-O 1                        │     IC-P 3
         ▼                                                      ▼
 INCLUDE                                  n = 8          INCLUDE                             n = 0
                                 \                        /
@@ -40,7 +40,7 @@ INCLUDE                                  n = 8          INCLUDE                 
 | Vào vòng 1 | 287 | 31 | 318 | số dòng của 01 và 02 |
 | EXCLUDE vòng 1 | 258 | 27 | 285 | mã IC/EC ở `02_after_screening_v1.csv` |
 | Tìm toàn văn | 29 | 4 | 33 | số dòng của 03 |
-| Không lấy được PDF (EC-A) | 6 | 2 | 8 | tạm thời, có PDF sẽ xét lại; danh sách ở `search-log.md` |
-| Đọc PDF ở vòng 2 | 23 | 2 | 25 | PDF trong `papers/` |
-| EXCLUDE vòng 2 sau khi đọc | 15 | 2 | 17 | mã IC/EC ở `03_final_included.csv` |
-| **Paper FINAL** | **8** | **0** | **8** | R002, R005, R006, R010, R015, R050, R122, R232 |
+| Không lấy được PDF (EC-A) | 5 | 1 | 6 | tạm thời, có PDF sẽ xét lại; danh sách ở `search-log.md` |
+| Đọc PDF ở vòng 2 | 24 | 3 | 27 | PDF trong `papers/` |
+| EXCLUDE vòng 2 sau khi đọc | 16 | 3 | 19 | mã IC/EC ở `03_final_included.csv` |
+| **Paper FINAL** | **8** | **0** | **8** | R005, R006, R010, R015, R050, R122, R141, R232 |
