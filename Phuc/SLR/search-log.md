@@ -66,7 +66,7 @@ Các bài này tạm gán EC-A ở vòng 2. Có PDF sẽ đọc và xét lại.
 ### Lọc vòng 2 (toàn văn)
 
 - 24 bài đã xét trên toàn văn, tập trung vào phần phương pháp, dữ liệu và kết quả; số trang dẫn chứng ghi ở cột `v2_reason`. INCLUDE 8, EXCLUDE 16 (IC-P 13, IC-I 2, EC-O 1). 5 bài chưa có toàn văn tạm EXCLUDE theo EC-A.
-- `near_rq` ghi chi tiết bài khớp phần nào trong PICO của RQ, chỉ chấm cho bài INCLUDE:
+- `near_rq` chấm theo PICO của RQ, chỉ cho bài INCLUDE: mỗi ô gồm 4 dòng P, I, C, O (đạt hay không, kèm số trang) và 1 dòng kết luận. Bảng tóm tắt:
 
 | record_id | P: OWASP Benchmark v1.2 (Java) | I: SpotBugs + FindSecBugs | C: Semgrep | O: precision, recall, F1 | Khớp |
 |---|---|---|---|---|---|
