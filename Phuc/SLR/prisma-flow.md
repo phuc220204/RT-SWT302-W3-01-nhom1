@@ -16,18 +16,18 @@ NHẬN DIỆN
         ▼
 SÀNG LỌC VÒNG 1 (tiêu đề + abstract)                            n = 287
         │
-        ├── Loại vòng 1                                          n = 255
-        │     IC-T 111 · IC-P 93 · IC-I 25 · IC-L 8 · EC-O 7 · EC-N 7 · EC-D 2 · EC-S 2
+        ├── Loại vòng 1                                          n = 256
+        │     IC-T 103 · IC-P 103 · IC-I 23 · IC-L 8 · EC-O 8 · EC-N 7 · EC-D 2 · EC-S 2
         ▼
-TÌM TOÀN VĂN (INCLUDE 4 + Unsure 28)                            n = 32
+TÌM TOÀN VĂN (INCLUDE 4 + Unsure 27)                            n = 31
         │
-        ├── Chưa lấy được toàn văn (đang chờ, chưa gán EC-A)     n = 10
-        │     10 bài IEEE/ACM/Springer/chương sách đóng (đã xin cô)
+        ├── Chưa lấy được toàn văn (chưa gán EC-A)               n = 9
+        │     bài IEEE, ACM, Springer không có bản mở
         ▼
 ĐÁNH GIÁ TOÀN VĂN (vòng 2)                                      n = 22
         │
         ├── Loại vòng 2                                          n = 14
-        │     IC-P 10 · IC-I 2 · IC-T 1 · EC-O 1
+        │     IC-P 11 · IC-I 1 · IC-T 1 · EC-O 1
         ▼
 INCLUDE sau vòng 2 (chưa tính snowball)                         n = 8
 ```
@@ -36,9 +36,9 @@ INCLUDE sau vòng 2 (chưa tính snowball)                         n = 8
 |---|---|---|
 | Nhận diện | 334 | Scholar 315 + thẻ RQ 19 |
 | Sau bỏ trùng | 287 | loại 47 trùng |
-| Loại vòng 1 | 255 | theo mã IC/EC ở `02_after_screening_v1.csv` |
-| Tìm toàn văn | 32 | INCLUDE 4 + Unsure 28 |
-| Chưa có toàn văn | 10 | `v2_decision = Unsure`; danh sách ở `search-log.md` |
+| Loại vòng 1 | 256 | theo mã IC/EC ở `02_after_screening_v1.csv` |
+| Tìm toàn văn | 31 | INCLUDE 4 + Unsure 27 |
+| Chưa có toàn văn | 9 | `v2_decision = Unsure`; danh sách ở `search-log.md` |
 | Đánh giá toàn văn | 22 | PDF trong `papers/` |
 | Loại vòng 2 | 14 | theo mã IC/EC ở `03_final_included.csv` |
 | **INCLUDE** | **8** | R002, R005, R006, R010, R015, R050, R122, R232 |
