@@ -14,33 +14,33 @@ NHẬN DIỆN QUA TÌM KIẾM                                 NHẬN DIỆN QUA 
         │                                                      │
         ├── Loại trùng (DOI 28, tiêu đề 19)  n = 47            │
         ▼                                                      ▼
-SÀNG LỌC VÒNG 1                          n = 287        SÀNG LỌC VÒNG 1                     n = 31
+VÒNG 1: tiêu đề + abstract               n = 287        VÒNG 1: tiêu đề + abstract          n = 31
         │                                                      │
-        ├── Loại vòng 1                  n = 256               ├── Loại vòng 1              n = 27
-        │     IC-T 103 · IC-P 103 · IC-I 23                    │     IC-P 16 · IC-T 10 · IC-L 1
+        ├── EXCLUDE                      n = 258               ├── EXCLUDE                  n = 27
+        │     IC-T 104 · IC-P 104 · IC-I 23                    │     IC-P 16 · IC-T 10 · IC-L 1
         │     IC-L 8 · EC-O 8 · EC-N 7                         │
         │     EC-D 2 · EC-S 2                                  │
         ▼                                                      ▼
-TÌM TOÀN VĂN (INCLUDE 4 + Unsure 27)     n = 31         TÌM TOÀN VĂN (Unsure 4)             n = 4
+TÌM TOÀN VĂN (INCLUDE vòng 1)            n = 29         TÌM TOÀN VĂN (INCLUDE vòng 1)       n = 4
         │                                                      │
-        ├── Chưa có toàn văn             n = 8                 ├── Chưa có toàn văn         n = 2
+        ├── Không lấy được PDF (EC-A)    n = 6                 ├── Không lấy được PDF (EC-A) n = 2
         ▼                                                      ▼
-ĐÁNH GIÁ TOÀN VĂN (vòng 2)               n = 23         ĐÁNH GIÁ TOÀN VĂN (vòng 2)          n = 2
+VÒNG 2: đọc PDF                          n = 23         VÒNG 2: đọc PDF                     n = 2
         │                                                      │
-        ├── Loại vòng 2                  n = 15                ├── Loại vòng 2              n = 2
-        │     IC-P 12 · IC-I 1 · IC-T 1 · EC-O 1               │     IC-P 2
+        ├── EXCLUDE                      n = 15                ├── EXCLUDE                  n = 2
+        │     IC-P 13 · IC-I 1 · EC-O 1                        │     IC-P 2
         ▼                                                      ▼
 INCLUDE                                  n = 8          INCLUDE                             n = 0
                                 \                        /
-                                 INCLUDE tổng      n = 8
+                                 PAPER FINAL       n = 8
 ```
 
 | Bước | Tìm kiếm | Snowball | Tổng | Ghi chú |
 |---|---|---|---|---|
-| Bản ghi vào vòng 1 | 287 | 31 | 318 | số dòng của 01 và 02 |
-| Loại vòng 1 | 256 | 27 | 283 | mã IC/EC ở `02_after_screening_v1.csv` |
-| Tìm toàn văn | 31 | 4 | 35 | số dòng của 03 |
-| Chưa có toàn văn | 8 | 2 | 10 | `v2_decision = Unsure`, chưa gán EC-A; danh sách ở `search-log.md` |
-| Đánh giá toàn văn | 23 | 2 | 25 | PDF trong `papers/` |
-| Loại vòng 2 | 15 | 2 | 17 | mã IC/EC ở `03_final_included.csv` |
-| **INCLUDE** | **8** | **0** | **8** | R002, R005, R006, R010, R015, R050, R122, R232 |
+| Vào vòng 1 | 287 | 31 | 318 | số dòng của 01 và 02 |
+| EXCLUDE vòng 1 | 258 | 27 | 285 | mã IC/EC ở `02_after_screening_v1.csv` |
+| Tìm toàn văn | 29 | 4 | 33 | số dòng của 03 |
+| Không lấy được PDF (EC-A) | 6 | 2 | 8 | tạm thời, có PDF sẽ xét lại; danh sách ở `search-log.md` |
+| Đọc PDF ở vòng 2 | 23 | 2 | 25 | PDF trong `papers/` |
+| EXCLUDE vòng 2 sau khi đọc | 15 | 2 | 17 | mã IC/EC ở `03_final_included.csv` |
+| **Paper FINAL** | **8** | **0** | **8** | R002, R005, R006, R010, R015, R050, R122, R232 |
