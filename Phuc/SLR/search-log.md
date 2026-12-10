@@ -41,13 +41,16 @@
 
 ### Toàn văn (Bước 5) → 03_final_included.csv
 
-31 bản ghi INCLUDE/Unsure ở vòng 1 được tìm toàn văn ngày 2026-12-10. Lấy được 22 bài (PDF trong `papers/`) từ OpenAlex, arXiv, trang nhà xuất bản (ACM, MDPI, TechScience, ZeusPress, Nature, CEUR, IEEE Access, ScienceDirect), kho NVA (Na Uy), kho KU Leuven và trang tạp chí. R002 dùng bản preprint arXiv 2506.16899 của chính bài ISI 2025.
+31 bản ghi INCLUDE/Unsure ở vòng 1 được tìm toàn văn ngày 2026-12-10. Lấy được 23 bài (PDF trong `papers/`) từ OpenAlex, arXiv, trang nhà xuất bản (ACM, MDPI, TechScience, ZeusPress, Nature, CEUR, IEEE Access, ScienceDirect), kho NVA (Na Uy), kho KU Leuven và trang tạp chí. R002 dùng bản preprint arXiv 2506.16899 của chính bài ISI 2025.
 
-Chưa lấy được 9 bài (`DOI | các cách đã thử | ngày`):
+R007 đọc miễn phí được trên ACM Digital Library (lúc đầu OpenAlex báo closed).
+
+Đã gửi mail nhờ cô hỗ trợ ngày 2026-12-10. Kiểm tra Drive của cô cùng ngày: chưa có bài nào trong 8 bài dưới đây.
+
+Chưa lấy được 8 bài (`DOI | các cách đã thử | ngày`):
 
 | record_id | DOI | Các cách đã thử | Ngày |
 |---|---|---|---|
-| R007 | 10.1145/3319008.3319011 | OpenAlex (closed); Semantic Scholar (không có PDF); arXiv theo tiêu đề | 2026-12-10 |
 | R008 | 10.1109/icbase70763.2026.11619421 | OpenAlex (closed); Semantic Scholar (closed); arXiv theo tiêu đề; IEEE (không có quyền truy cập) | 2026-12-10 |
 | R073 | 10.1007/978-3-030-34339-2_11 | OpenAlex (closed); Semantic Scholar (không có PDF); arXiv theo tiêu đề; Springer (chỉ có abstract) | 2026-12-10 |
 | R096 | 10.1109/icspis68676.2025.11551686 | OpenAlex (closed); Semantic Scholar (closed); arXiv theo tiêu đề; IEEE (không có quyền truy cập) | 2026-12-10 |
@@ -63,7 +66,30 @@ Các bài này để `v2_decision = Unsure` trong 03, chưa gán EC-A. Khi có P
 
 ### Lọc vòng 2 (toàn văn)
 
-- 22 bài đã xét trên toàn văn, tập trung vào phần phương pháp, dữ liệu và kết quả; số trang dẫn chứng ghi ở cột `v2_reason`. INCLUDE 8, EXCLUDE 14 (IC-P 11, IC-I 1, IC-T 1, EC-O 1). 9 bài chưa có toàn văn để Unsure.
+- 23 bài đã xét trên toàn văn, tập trung vào phần phương pháp, dữ liệu và kết quả; số trang dẫn chứng ghi ở cột `v2_reason`. INCLUDE 8, EXCLUDE 15 (IC-P 12, IC-I 1, IC-T 1, EC-O 1). 8 bài chưa có toàn văn để Unsure.
 - `near_rq` = số yếu tố khớp trong 4: P (OWASP Benchmark v1.2, Java), I (SpotBugs + FindSecBugs được đánh giá), C (Semgrep được đánh giá), O (có precision/recall/F1 hoặc TPR/FPR). Bài chưa có toàn văn để trống.
 - Bài khớp 4/4: R006 và R010, hai bài cho kết quả ngược chiều về F1 (R006: SpotBugs + FindSecBugs 82,8%, Semgrep 79,8%; R010: FindSecBugs 0,56, Semgrep 0,66).
 - R016 (preprint arXiv, khớp 3/4) bị loại theo IC-T nhưng đưa vào danh sách ứng viên phản chứng.
+
+### Snowball (Bước 8) — 2026-12-10
+
+Seed: R006, Li và cộng sự 2023, *Comparison and Evaluation on Static Application Security Testing (SAST) Tools for Java*, DOI 10.1145/3611643.3616262. Chọn vì khớp RQ 4/4, có số liệu và có bản mở. R010 cũng khớp 4/4 nhưng ra năm 2026 nên gần như chưa có bài trích dẫn.
+
+| Seed | Vòng | Hướng | Số đã lướt | Số thêm vào 01 | Số include cuối |
+|---|---|---|---|---|---|
+| R006 | 1 | Lùi (References) | 107 | 7 | 0 |
+| R006 | 1 | Tiến (Cited by) | 121 | 24 | 0 |
+
+- Lùi: 107 mục trong danh mục tham khảo của PDF. OpenAlex có siêu dữ liệu của 40 bài khoa học, các mục còn lại chủ yếu là trang web và công cụ. Semantic Scholar không trả về danh mục tham khảo của bài này.
+- Tiến: Semantic Scholar 93 bài và OpenAlex 116 bài, gộp và bỏ trùng còn 121.
+- Bỏ các bài đã có trong 01 (lùi 4, tiến 28), bài trước 2018 và bài có tiêu đề không liên quan. Bài mới là R335–R365, `source` = `snowball-back` hoặc `snowball-fwd`.
+- Vòng 1: 31 bài mới, Unsure 4, EXCLUDE 27 (IC-P 16, IC-T 10, IC-L 1).
+- Vòng 2: R337 và R345 bị loại theo IC-P. R342 và R355 chưa có toàn văn, để Unsure. Vì vậy "số include cuối" có thể tăng khi đọc được hai bài này.
+- R364 (luận văn, chạy Semgrep và SpotBugs + FindSecBugs trên OWASP Benchmark v1.2) bị loại theo IC-T nhưng đưa vào danh sách ứng viên phản chứng.
+
+| record_id | DOI | Các cách đã thử | Ngày |
+|---|---|---|---|
+| R342 | 10.1016/j.jss.2026.113202 | OpenAlex (bản mở trên SSRN, trang không mở được); ScienceDirect (captcha); arXiv theo tiêu đề | 2026-12-10 |
+| R355 | 10.1109/dessert65323.2024.11122171 | OpenAlex (closed); Semantic Scholar (không có PDF) | 2026-12-10 |
+
+Sau snowball: 01 có 318 bản ghi; 02 có INCLUDE 4, Unsure 31, EXCLUDE 283; 03 có 35 bài (INCLUDE 8, EXCLUDE 17, Unsure 10).
