@@ -4,6 +4,10 @@ Ngày cập nhật: 2026-12-10. Mỗi số trong sơ đồ là một phép đế
 
 ## Sơ đồ
 
+![PRISMA flow của Phúc](prisma-flow.png)
+
+Bản sửa được trên draw.io: [prisma-flow.drawio](prisma-flow.drawio). Bản chữ:
+
 ```
 PHỄU CHÍNH (Google Scholar)                            NHÁNH SNOWBALLING (seed R006)
   Google Scholar (4 chuỗi, năm ≥ 2018)   n = 315         Lùi (References)                    n = 7
@@ -52,5 +56,19 @@ Cho PRISMA nhóm: phần của Phúc góp **n4 = 8** (Final phễu chính, Googl
 | Đọc PDF ở vòng 2 | 24 | 3 | `03`: các dòng không phải EC-A |
 | EXCLUDE vòng 2 | 16 | 3 | `03`: `v2_decision = EXCLUDE` và không phải EC-A |
 | **INCLUDE** | **8** | **0** | `03`: `v2_decision = INCLUDE` |
+
+## Số theo ô kiểm PRISMA cá nhân (RBL-1 Bước 8)
+
+| Paper từ nguồn (XX) | Sau bỏ trùng (YY) | Loại V1 (ZZ) | Đọc full-text (WW) | Loại V2 (VV) | Final phễu chính (UU) |
+|---|---|---|---|---|---|
+| 334 | 287 | 258 | 29 | 21 | 8 |
+
+| Snowballing (SS) | Snowball: loại V1 (S1) | Snowball: full-text (S2) | Snowball: loại V2 (S3) | Included từ snowballing (KK) |
+|---|---|---|---|---|
+| 31 | 27 | 4 | 4 | 0 |
+
+Kiểm: 334 − 47 = 287 · 287 − 258 = 29 · 29 − 21 = 8 | 31 − 27 = 4 · 4 − 4 = 0 | 8 + 0 = 8.
+
+Loại V2 ở bảng này gồm cả bài không lấy được PDF (EC-A): 21 = 5 + 16 và 4 = 1 + 3. Sơ đồ ở trên tách EC-A thành ô riêng.
 
 Phễu chính chưa chốt: 6 bài EC-A đang chờ PDF (danh sách ở `search-log.md`). Có PDF thì đọc và đếm lại trước khi chốt.
