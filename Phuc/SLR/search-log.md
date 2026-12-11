@@ -107,6 +107,7 @@ Seed: R006, Li và cộng sự 2023, *Comparison and Evaluation on Static Applic
 - Vòng 1: 31 bài mới, INCLUDE 4, EXCLUDE 27 (IC-P 16, IC-T 10, IC-L 1).
 - Vòng 2: R337 và R345 bị loại theo IC-P. R342 bị loại theo IC-P sau khi đọc bản SSRN. R355 chưa có toàn văn, tạm EXCLUDE theo EC-A, nên "số include cuối" có thể tăng khi đọc được bài này.
 - R364 (luận văn, chạy Semgrep và SpotBugs + FindSecBugs trên OWASP Benchmark v1.2) bị loại theo IC-T nhưng đưa vào danh sách ứng viên phản chứng.
+- R006 cũng là paper trọng tâm của RQ: xem `paper-trong-tam.md`. Danh sách riêng 31 bài snowball: `04_snowball_v3.xlsx` (sheet `V3`), cùng dữ liệu với 02 và 03.
 
 | record_id | DOI | Các cách đã thử | Ngày |
 |---|---|---|---|
