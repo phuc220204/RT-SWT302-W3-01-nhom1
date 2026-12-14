@@ -22,7 +22,7 @@
 | Phương | `Phuong/SLR/` | ACM Digital Library | | `rbl1/phuong-acm` | #3 |
 | Tùng | `Tung/SLR/` | OpenAlex | | `rbl1/tung-openalex` | #4 |
 | Khoa | `Khoa/SLR/` | Semantic Scholar | | `rbl1/khoa-s2` | #5 |
-| Phúc | `Phuc/SLR/` | Google Scholar | | `rbl1/phuc-scholar` | #6 |
+| Phúc | `Phuc/SLR/` | Google Scholar | PL | `rbl1/phuc-scholar` | #6 |
 
 Việc của PL (Bước 1, 11, 12): #1
 
