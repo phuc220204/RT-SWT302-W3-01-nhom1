@@ -29,6 +29,8 @@ Việc của PL (Bước 1, 11, 12): #1
 Tiêu chí lọc: [`team-synthesis/ie_criteria.md`](team-synthesis/ie_criteria.md) · Quy trình: [`team-synthesis/review-protocol.md`](team-synthesis/review-protocol.md)
 
 ## Quy tắc làm việc
+Cách commit, push và mở PR từng bước: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 - Mỗi người làm trên nhánh của mình, chỉ sửa thư mục của mình, rồi mở Pull Request vào `main`. Không push thẳng lên `main`.
 - Commit theo quy ước của môn: `[RBL-1A] add evidence-table - nguyen-van-a`, `[Week 6] merge evidence tables + evidence map`, `[fix] correct typo in proposal §4`.
 - Không commit API key, `.env`, email cá nhân. PDF đặt tên `Author_Year_Keyword.pdf` trong `<ten>/SLR/papers/`.
