@@ -39,3 +39,18 @@ Cột Gần RQ chép nguyên từ `near_rq`. Cả 8 bài khớp ít nhất 3/4 n
 - **R050:** Bảng 12 ghi TPR 0,97 nhưng recall 0,85, dù bài định nghĩa hai số này giống nhau. Cần kiểm lại khi trích.
 - **R141:** không so F1 của Semgrep với F1 của LLM, vì hai bên có vẻ tính theo hai cách khác nhau. Bảng chỉ lấy FPR và accuracy của o1-mini.
 - **Số của Semgrep giữa các bài không so thẳng được:** bộ luật khác nhau (R122 dùng p/owasp-top-ten, R232 dùng luật mặc định, các bài khác không ghi), cách đếm cũng khác nhau. Không bài nào ghi dùng p/java.
+
+## GAP
+
+Lấy từ cột Hạn chế và cột Gần RQ của 8 bài trên. Gạch hạn chế đã có bài khác giải quyết; phần còn lại có từ 3 bài trở lên cùng nêu là gap mạnh. Phát biểu theo mẫu: "Trong N paper, x paper (tên) cùng nêu …; không paper nào trong bảng giải quyết".
+
+| Mã | Loại | Phát biểu (N = 8) | Paper nêu | Mạnh/yếu | Dạng rẻ / đắt |
+|---|---|---|---|---|---|
+| G1 | GAP-C (đối chứng chưa so) | Trong 8 paper, chỉ 2 paper (R006, R010) có số của cả SpotBugs + FindSecBugs lẫn Semgrep, và hai bài cho kết quả ngược nhau; 6 paper còn lại thiếu một trong hai công cụ (R005, R050 không có Semgrep; R122, R141, R232 không có SpotBugs; R015 có SpotBugs/FindSecBugs nhưng ra 0 do cách ánh xạ). Không paper nào so riêng cặp này. | R006 (tr.3, tr.5), R010 (Bảng 4, tr.17), R005 (tr.10), R050 (tr.19), R015 (tr.5–6), R122 (tr.10), R141 (tr.4), R232 (tr.6) | **Mạnh** (8/8) | Rẻ: OWASP Benchmark công khai, hai công cụ miễn phí |
+| G2 | GAP-M (khía cạnh chưa đo) | Trong 8 paper, chưa paper nào báo precision, recall, F1 của cả hai công cụ theo đủ 11 CWE kèm kiểm định ý nghĩa: R006 chỉ chia 3 nhóm CWE và không kiểm định (Hình 5, tr.6); R050 có số theo CWE nhưng chỉ cho FindSecBugs (tr.21–31); R122 có McNemar nhưng cho Semgrep với LLM (tr.12). | R006, R050, R122 | **Mạnh** (3) | Rẻ: OWASP Benchmark có nhãn từng ca theo CWE |
+| G3 | GAP-T (công cụ/cấu hình chưa thử) | Trong 8 paper, không paper nào ghi dùng bộ luật Semgrep `p/java`: R122 dùng p/owasp-top-ten (tr.10), R232 dùng luật mặc định (tr.6), R006, R010, R015, R141 không ghi bộ luật; R010, R015, R141 không ghi cả phiên bản công cụ. Bản mới nhất được đo là Semgrep 1.177.0 (R122) và FindSecBugs 1.13.0 (R050), không bài nào đo bản mới của cả hai cùng lúc. | R006 (tr.3), R010 (tr.6–7), R015 (tr.4), R122 (tr.10), R141 (tr.4), R232 (tr.6) | **Mạnh** (6) | Rẻ: chỉ đổi cấu hình khi chạy |
+| G4 | GAP-D (dữ liệu/quy mô thiếu) | Trong 8 paper, 5 paper tự nêu kết quả chỉ trên dữ liệu tổng hợp OWASP Benchmark, chưa chắc đúng với mã thật: R006 (tr.10), R010 (tr.17–18), R050 (tr.14), R122 (tr.15), R141 (tr.8). R006 thêm 165 CVE thật nhưng công cụ tốt nhất chỉ bắt được 12,7% (tr.5), không so riêng hai công cụ. | R006, R010, R050, R122, R141 | **Mạnh** (5) | Đắt: cần dữ liệu lỗ hổng thật có nhãn (Java CVE Benchmark của R006, Vul4J); ngoài phạm vi RQ hiện tại |
+
+**Gạch:** "LLM không tất định" (R050 tr.36, R232 tr.19) và "chi phí tính toán LLM" (R050 tr.15) không thuộc RQ vì RQ không dùng LLM.
+
+**Đề xuất của Phúc:** G1 + G2 + G3 cùng trỏ về đúng RQ của nhóm (so thẳng hai công cụ, cố định `p/java` và bản mới, đếm theo từng ca, báo theo 11 CWE, kiểm định McNemar), đều dạng rẻ. G4 để ở Threats to Validity hoặc hướng mở rộng.
