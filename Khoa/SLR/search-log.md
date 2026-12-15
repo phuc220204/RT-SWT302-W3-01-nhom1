@@ -38,9 +38,9 @@
 
 - Xét 18 bài INCLUDE ở V1, theo Bước 5–6 Tuần 6: mỗi bài ghi một mã loại chính vào `v2_reason` (mã đầu tiên trượt theo thứ tự 11 mã), bài INCLUDE ghi thêm `near_rq` (P/I/C/O).
 - File: sheet `V2` trong `02_after_screening_v1.xlsx` và `03_final_included.csv` (18 dòng, thêm cột v2_decision, v2_reason, near_rq).
-- Kết quả: INCLUDE 3 (R010, R194, R211), EXCLUDE 15.
-- Phân bố mã loại: EC-A 6 (R001, R008, R027, R151, R183, R202), IC-I 3 (R068, R116, R199), IC-P 3 (R094, R208, R228), IC-T 2 (R137, R173), IC-E 1 (R225).
-- Khớp RQ: R211 đủ 4/4 (P, I, C, O); R010 và R194 3/4 (thiếu SpotBugs + FindSecBugs).
+- Kết quả: INCLUDE 4 (R008, R010, R194, R211), EXCLUDE 14 (cập nhật 2026-12-15, xem mục 4b).
+- Phân bố mã loại: EC-A 5 (R001, R027, R151, R183, R202), IC-I 3 (R068, R116, R199), IC-P 3 (R094, R208, R228), IC-T 2 (R137, R173), IC-E 1 (R225).
+- Khớp RQ: R211 đủ 4/4 (P, I, C, O); R008, R010 và R194 3/4 (thiếu SpotBugs + FindSecBugs).
 - Ứng viên phản chứng (bản arXiv giống RQ từ 3 yếu tố): không có trong 18 bài này.
 
 ### Nhật ký tìm toàn văn (EC-A): `DOI | các cách đã thử | ngày`
@@ -67,6 +67,20 @@ Cách đã thử cho mọi bài: (1) Unpaywall qua OpenAlex `open_access` (đề
 - R137: trang NTNU Open (luận văn thạc sĩ). R173: Cardinal Scholar, Ball State University.
 - R068, R228: PDF đọc ở lượt trước (ACM; arXiv 2601.17390).
 
+### 4b. Đọc lại bằng PDF nhóm đã có (2026-12-15)
+
+Phúc góp ý ở PR #10: nhóm đã có PDF của 5 bài đang ghi EC-A trong `Phuc/SLR/papers`. Khoa đọc lại toàn văn và lọc lại V2 theo cùng 11 mã:
+
+| Mã | PDF | Quyết định V2 | Căn cứ |
+|---|---|---|---|
+| R008 | `Munson_2025_LLMFriends.pdf` (bản eScholarship) | INCLUDE | OWASP Benchmark v1.2, 2.740 ca (tr.3); Semgrep TPR 80,49%, FPR 39,09%, F1 74,15% (Bảng III, tr.6) |
+| R282 | `Koterba_2026_Leveraging.pdf` | INCLUDE | OWASP Benchmark v1.2 (Bảng 1, tr.5); Semgrep F1 0,66, FindSecBugs F1 0,56 (Bảng 4, tr.17) |
+| R271 | `Li_2019_Evaluation.pdf` | EXCLUDE IC-P | Dùng Juliet Test Suite; bài nói OWASP Benchmark không đủ ca nên không dùng (tr.1, tr.3) |
+| R277 | `Altiero_2026_CWE.pdf` | EXCLUDE IC-P | Gộp 24 bộ dữ liệu C/C++, Java, Python (Bảng 5, tr.19); kết quả theo ngôn ngữ và họ CWE, không tách được OWASP Benchmark (tr.24) |
+| R283 | `Ramires_2026_Friends.pdf` | EXCLUDE IC-P | SQLi trên mã PHP, dữ liệu NIST SARD PHP (tr.2–3) |
+
+Kết luận khớp với Phúc ở cả 5 bài. Số trang theo file PDF (trang 1 của bản Munson là trang bìa eScholarship).
+
 ## 5. Snowballing (Bước 7, 2026-12-11)
 
 - Seed: **R211**, Li et al. 2023, "Comparison and Evaluation on Static Application Security Testing (SAST) Tools for Java" (ESEC/FSE 2023), DOI 10.1145/3611643.3616262.
@@ -79,12 +93,12 @@ Cách đã thử cho mọi bài: (1) Unpaywall qua OpenAlex `open_access` (đề
 | Seed (DOI) | Vòng | Hướng | Số đã lướt | Số thêm vào 01 | Số include cuối |
 |---|---|---|---|---|---|
 | 10.1145/3611643.3616262 | 1 | lùi | 107 | 10 | 0 |
-| 10.1145/3611643.3616262 | 1 | tiến | 94 | 15 | 0 |
+| 10.1145/3611643.3616262 | 1 | tiến | 94 | 15 | 1 (R282) |
 
 - Trùng với 01, không thêm: lùi 3 (R140, R012, R137), tiến 10 (R185, R239, R248, R232, R255, R194, R027, R213, R065, R209).
 - 25 bài mới: R267–R291, `source = snowball-back` (R267–R276) hoặc `snowball-fwd` (R277–R291), cột `seed` = 10.1145/3611643.3616262.
 - V1 (cùng 11 mã): INCLUDE 6 (R271, R274, R277, R282, R283, R290), EXCLUDE 19 (IC-P 13, IC-Y 2, IC-T 1, IC-L 1, EC-N 1, IC-I 1).
-- V2: R290 (IEEE Access 2025, bản arXiv 2405.15614) loại IC-P vì dùng Juliet Java 1.3, không phải OWASP Benchmark. 5 bài còn lại tạm EC-A:
+- V2 (cập nhật 2026-12-15): INCLUDE 1 (R282). EXCLUDE 5: IC-P 4 (R290 dùng Juliet Java 1.3; R271 dùng Juliet; R277 gộp 24 bộ dữ liệu không tách được OWASP Benchmark; R283 mã PHP), EC-A 1 (R274). Lịch sử tìm toàn văn ban đầu:
 
 `DOI | các cách đã thử | ngày`
 
