@@ -15,8 +15,8 @@ PL: Phúc. Cập nhật: 2026-12-15. **Trạng thái: đã gộp đủ 5 ngườ
 | IEEE Xplore + snowball | Nhi | 3 (2 + 1) | ✔ |
 | ACM Digital Library + snowball | Phương | 3 | ✔ |
 | OpenAlex + snowball | Tùng | 6 (5 + 1) | ✔ |
-| Semantic Scholar + snowball | Khoa | 3 | ✔ |
-| **Tổng sau bỏ trùng** | | **9** (23 lượt − 14 lượt trùng) | |
+| Semantic Scholar + snowball | Khoa | 5 (4 + 1) | ✔ |
+| **Tổng sau bỏ trùng** | | **9** (25 lượt − 16 lượt trùng) | |
 
 **9 paper, dưới mục tiêu 12.** Cần báo cô trước khi tìm bổ sung (mục 4 ở trên).
 
@@ -40,16 +40,15 @@ PL: Phúc. Cập nhật: 2026-12-15. **Trạng thái: đã gộp đủ 5 ngườ
 |---|---|---|---|
 | 10.1145/3611643.3616262 | Phúc R006, Khoa R211, Tùng R196, Phương R001 | R006 | Có hai bản PDF. Bản tác giả (Phương) ghi "v1.2" ở tr.3, Hình 3 ở tr.4; bản ACM (Phúc, Khoa, Tùng) không ghi phiên bản, Hình 3 ở tr.5. Số liệu giống nhau |
 | 10.1145/3832100 | Phúc R232, Khoa R194, Tùng R163, Phương R027 | R232 | Không lệch |
-| 10.1109/llm4code66737.2025.00008 | Phúc R141, Tùng R053, Nhi R010 | R141 | Bản PDF của Tùng có 8 trang, của Phúc và Nhi có 9 trang, nên số trang lệch 1 |
+| 10.1109/llm4code66737.2025.00008 | Phúc R141, Khoa R008, Tùng R053, Nhi R010 | R141 | Bản PDF của Tùng có 8 trang, của Phúc, Khoa và Nhi có 9 trang, nên số trang lệch 1 |
 | 10.70267/cai.v3n8.6076 | Phúc R122, Khoa R010, Tùng R051 | R122 | Không lệch |
 | 10.1145/3538969.3544416 | Phúc R005, Phương R003 | R005 | Không lệch |
-| 10.1016/j.infsof.2026.108213 | Phúc R010, Tùng R016 | R010 | Không lệch |
+| 10.1016/j.infsof.2026.108213 | Phúc R010, Khoa R282, Tùng R016 | R010 | Không lệch |
 | 10.1016/j.array.2026.101061 | Phúc R015, Tùng R041 | R015 | Không lệch |
 | 10.32604/cmc.2025.074566 | Phúc R050, Nhi R239 | R050 | Cả hai cùng ghi nhận Bảng 12 có TPR 0,97 khác recall 0,85 |
 
-Số lượt trùng bị bỏ: 3 + 3 + 2 + 2 + 1 + 1 + 1 + 1 = 14.
+Số lượt trùng bị bỏ: 3 + 3 + 3 + 2 + 1 + 2 + 1 + 1 = 16.
 
 **Quyết định lệch giữa các thành viên**
 
 - **Nhi-R179** (Zhang 2023): Nhi INCLUDE sau khi đọc toàn văn; Phúc EXCLUDE ở vòng 1 vì IC-P (mã R021), khi mới đọc tiêu đề và abstract. Nhóm nhận bài theo toàn văn: bài có chạy FindSecBugs trên một phần OWASP Benchmark v1.2 và báo kết quả riêng. R015 cũng chỉ dùng một phần benchmark (393 ca) và đã được nhận.
-- **Munson 2025, Koterba 2026:** Khoa đang để EC-A (mã R008, R282) vì lúc lọc chưa có PDF. Khoa cập nhật thì N vẫn là 9, vì cả hai bài đã có trong bảng.

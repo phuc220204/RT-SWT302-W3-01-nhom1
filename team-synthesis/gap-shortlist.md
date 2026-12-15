@@ -37,16 +37,14 @@ Số trang đếm theo file PDF. "—" là paper không được đếm ở gap 
 
 ### Đối chiếu mã gap của từng người
 
-| Nhóm | Phúc (N = 8) | Nhi (N = 3) | Phương (N = 3) | Tùng (N = 6) | Khoa (N = 3) |
+| Nhóm | Phúc (N = 8) | Nhi (N = 3) | Phương (N = 3) | Tùng (N = 6) | Khoa (N = 5) |
 |---|---|---|---|---|---|
 | G1 | G1 | G1 | G1 | G1 | K1 |
 | G2 | G2 | G2 | G2 | G2 | K3 |
-| G3 | G3 | G3 (đếm lại) | G3 | G3 | K2 |
-| G4 | G4 | G4 (đếm lại) | đưa vào Threats | G4 | K4 |
+| G3 | G3 | G3 | G3 | G3 | K2 |
+| G4 | G4 | G4 | đưa vào Threats | G4 | K4 |
 
-Nhi: G3 và G4 được đếm lại theo định nghĩa chung. G3 chỉ tính paper có chạy Semgrep. G4 chỉ tính paper tự nêu dữ liệu tổng hợp hoặc cố định.
-
-Bảng GAP của từng người: [Phúc](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/main/Phuc/SLR/evidence-table.md) · [Nhi](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/yennhi2603-patch-1/Nhi/SLR/evidence-table.md) · [Phương](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/rbl1/phuong-acm/Phuong/SLR/evidence-table.md) · [Tùng](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/rbl1/tung-openalex/Tung/SLR/evidence-table.md) · [Khoa](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/rbl1/khoa-s2/Khoa/SLR/evidence-table.md)
+Bảng GAP của từng người (mục GAP): [Phúc](../Phuc/SLR/evidence-table.md) · [Nhi](../Nhi/SLR/evidence-table.md) · [Phương](../Phuong/SLR/evidence-table.md) · [Tùng](../Tung/SLR/evidence-table.md) · [Khoa](../Khoa/SLR/evidence-table.md). Link của Nhi, Phương, Tùng, Khoa mở được sau khi PR của từng người vào `main`.
 
 ## Khả thi (Bước 3) — chấm sơ bộ
 
@@ -62,9 +60,29 @@ Bảng GAP của từng người: [Phúc](https://github.com/phuc220204/RT-SWT30
 
 **G1 (GAP-C), đo theo G2 và cố định cấu hình theo G3.** Lý do: gap mạnh (7/9 paper), khớp gap ban đầu nên không phải đổi RQ (G2 có số đếm cao hơn nhưng là cách đo của cùng phép so sánh này), dữ liệu và công cụ đều sẵn, làm xong trong Tuần 8–9. G4 đưa vào §7 Threats to Validity.
 
+**Vì sao chọn G1**
+
+1. 7/9 paper không có số dùng được cho cả hai công cụ.
+2. Hai paper có đủ số lại cho thứ hạng ngược nhau: R006 cho SpotBugs + FindSecBugs cao hơn (F1 82,8% và 79,8%, Hình 3, tr.5), R010 cho Semgrep cao hơn (0,66 và 0,56, Bảng 4, tr.17).
+3. Làm được trong thời gian của nhóm: dữ liệu công khai, công cụ miễn phí, chạy trên máy cá nhân.
+4. G2 và G3 là cách đo và cấu hình của cùng phép so này nên gộp vào G1. G4 cần lỗ hổng thật có nhãn và phải đổi P.
+
+**Vì sao R006 chưa lấp gap:** R006 so chung 7 công cụ, chỉ in số F1, chia 3 nhóm CWE, không ghi bộ luật Semgrep và không kiểm định cặp này.
+
+**Cách triển khai** (chi tiết chốt ở `proposal.md`)
+
+| Bước | Làm gì | Lý do |
+|---|---|---|
+| 1 | Cố định phiên bản ba công cụ và bộ luật `p/java` [phiên bản chưa chốt] | 6 paper có chạy Semgrep nhưng không paper nào ghi dùng `p/java` |
+| 2 | Chạy thử trên một phần nhỏ, kiểm tay cách ghép cảnh báo về ca [số ca chưa chốt] | R015 ra 0 cho SpotBugs/FindSecBugs do cách ánh xạ (tr.5–6) |
+| 3 | Quét cùng 2.740 ca bằng cả hai công cụ, mỗi công cụ một lượt | Cùng dữ liệu, cùng nhãn; công cụ tĩnh cho kết quả cố định |
+| 4 | Ghép cảnh báo về ca và CWE theo một quy tắc chung, so với `expectedresults-1.2.csv` | Các paper chấm khác nhau: R122, R232 không cần khớp CWE, R141 bắt khớp CWE |
+| 5 | Tính precision, recall, F1 tổng và theo 11 CWE | Điểm tổng che điểm yếu theo CWE |
+| 6 | McNemar trên kết quả đúng/sai từng ca, bootstrap 95% CI cho F1, hiệu chỉnh Bonferroni khi xét 11 CWE [ngưỡng chênh lệch chưa chốt] | Hai công cụ chấm trên cùng các ca nên dữ liệu ghép cặp |
+
 **RQ giữ nguyên.** O đo bằng số: precision, recall, F1 tổng và theo 11 CWE; McNemar trên cặp đúng/sai từng ca.
 
-**Lợi ích:** nhóm bảo mật chọn công cụ SAST miễn phí cho dự án Java biết công cụ nào bắt được nhiều lỗ hổng hơn ở loại CWE nào. Nếu McNemar không bác H0, kết luận là hai công cụ thay thế được cho nhau trên bộ này, nên chọn theo chi phí cài đặt; nếu bác H0, chọn theo CWE mà dự án quan tâm.
+**Lợi ích:** nhóm bảo mật chọn công cụ SAST miễn phí cho dự án Java biết công cụ nào bắt được nhiều lỗ hổng hơn ở loại CWE nào. Nếu McNemar không bác H0, kết luận là chưa đủ bằng chứng công cụ nào hơn trên bộ này (không chứng minh hai công cụ tương đương), có thể chọn theo chi phí cài đặt; nếu bác H0, chọn theo CWE mà dự án quan tâm.
 
 ## Câu hỏi cho cô (thứ 3)
 
