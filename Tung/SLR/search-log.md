@@ -34,7 +34,7 @@ Khoảng 20–500 nên giữ String A. Mốc 701 của nhóm ngày 09/12 không 
 
 Nạp đủ 19 DOI từ [thẻ RQ](https://github.com/phuc220204/swt302-slr-harvester/blob/8c8aaef/src/core/rq.ts). Cột query đánh dấu các dòng DOI bổ sung. R001 đã có trong String A. R039 có bản trùng tên thiếu DOI, giữ bản có DOI. Giữ ID từ bảng cá nhân khi cùng DOI hoặc tiêu đề chuẩn hóa, cấp mã từ R181 cho bài mới. Mã không liên tục.
 
-R054, R065 và R068 dùng tóm tắt tiếng Việt đã đánh dấu trong Excel cũ vì API thiếu abstract. R200 dùng abstract Semantic Scholar theo DOI. Địa chỉ email trong nội dung CSV được ẩn. Bản cũ có ba chuỗi tìm khác nhau, không cộng 180 dòng vào lượt này. Xem [đối chiếu hồ sơ cũ](legacy-review.md).
+API OpenAlex không trả abstract cho R054, R065 và R068. CSV lưu đoạn trích tiếng Anh có đánh dấu, xem bản công bố của [R054](https://link.springer.com/chapter/10.1007/978-3-031-94273-0_4), bản tóm tắt theo DOI của [R065](https://eurekamag.com/research/100/875/100875206.php) và bản công bố của [R068](https://link.springer.com/chapter/10.1007/978-981-92-6837-5_20). R200 dùng abstract Semantic Scholar theo DOI. Địa chỉ email trong nội dung CSV được ẩn. Bản cũ có ba chuỗi tìm khác nhau, không cộng 180 dòng vào lượt này. Xem [đối chiếu hồ sơ cũ](legacy-review.md).
 
 ## 4. Toàn văn
 
