@@ -1,21 +1,52 @@
 # Chốt 4 GAP → đề xuất 1 GAP — Nhóm 1 BL3W
 
-PL: Phúc. Cô review buổi **thứ 3 (15/12/2026)**. **Trạng thái: 4 GAP dựng từ 8 bài của Phúc**; mỗi người bổ sung bài của nguồn mình vào cột "Paper nêu" trước buổi review.
+PL: Phúc. Cô review buổi **thứ 3 (15/12/2026)**. **Trạng thái: N = 9, gộp từ 5 người** (cập nhật 15/12/2026). Danh sách 9 bài: `evidence-table-merged.md`.
 
 Quy tắc của cô: gap lấy từ cột Hạn chế; gạch hạn chế đã có paper khác giải quyết; **≥ 3 paper cùng nêu là gap mạnh**. Một gap một loại: GAP-T, GAP-M, GAP-D, GAP-C. Phát biểu theo mẫu "Trong N paper, x paper (tên) cùng nêu …; không paper nào trong bảng giải quyết" — không chứa giải pháp.
+
+**Cách đếm (dùng chung cho cả 4 gap):** đếm số paper còn thiếu, hoặc tự nêu hạn chế đó; paper đã làm được thì không đếm. Mã `R…` là mã của Phúc, `Nhi-R179` là mã của Nhi.
 
 **Gap RQ ban đầu (ghi trước khi đếm):** "Chưa ai so thẳng SpotBugs + FindSecBugs với Semgrep p/java trên OWASP Benchmark v1.2 bằng precision, recall, F1." — Loại: GAP-C.
 
 ## 4 GAP
 
-| Mã | Loại | Phát biểu (N = 8, chờ cập nhật N nhóm) | Paper nêu | Số paper | Mạnh/yếu | Rẻ/đắt | Khớp gap ban đầu |
+| Mã | Loại | Phát biểu (N = 9) | Paper nêu | Số paper | Mạnh/yếu | Rẻ/đắt | Khớp gap ban đầu |
 |---|---|---|---|---|---|---|---|
-| G1 | GAP-C | Trong 8 paper, chỉ 2 (R006, R010) có số của cả hai công cụ, và kết quả ngược nhau; 6 paper còn lại thiếu một trong hai công cụ. Không paper nào so riêng cặp này. | R005, R015, R050, R122, R141, R232 | 6 | Mạnh | Rẻ | Khớp |
-| G2 | GAP-M | Trong 8 paper, không paper nào báo P, R, F1 của cả hai công cụ theo đủ 11 CWE kèm kiểm định: R006 chỉ 3 nhóm CWE, không kiểm định; R050 có theo CWE nhưng chỉ FindSecBugs; R141, R232 có số theo 11 CWE nhưng không có SpotBugs; R122 có McNemar nhưng cho Semgrep với LLM. | R006, R050, R122, R141, R232 | 5 | Mạnh | Rẻ | Mở rộng |
-| G3 | GAP-T | Trong 8 paper, không paper nào ghi dùng Semgrep `p/java`; 6 paper dùng bộ luật khác hoặc không ghi bộ luật/phiên bản. | R006, R010, R015, R122, R141, R232 | 6 | Mạnh | Rẻ | Mở rộng |
-| G4 | GAP-D | Trong 8 paper, 4 paper tự nêu kết quả chỉ trên dữ liệu tổng hợp, chưa chắc đúng với mã thật. R006 giải quyết một phần (thêm 165 CVE thật). | R010, R050, R122, R141 | 4 | Mạnh | Đắt | Không (đổi P) |
+| G1 | GAP-C | Trong 9 paper, 7 paper không có số dùng được cho cả hai công cụ: R005, R050, Nhi-R179 không có Semgrep; R122, R141, R232 không có SpotBugs + FindSecBugs; R015 có chạy SpotBugs/FindSecBugs nhưng ra 0 do cách ánh xạ. Hai paper còn lại (R006, R010) có số của cả hai nhưng thứ hạng ngược nhau. Không paper nào so riêng cặp này. | R005, R015, R050, R122, R141, R232, Nhi-R179 | 7 | Mạnh | Rẻ | Khớp |
+| G2 | GAP-M | Trong 9 paper, không paper nào báo P, R, F1 của cả hai công cụ theo đủ 11 CWE kèm kiểm định: R006 chỉ chia 3 nhóm CWE; R010 chỉ có số tổng; R005 chỉ có TPR, FPR trên biểu đồ; R050 có theo CWE nhưng chỉ FindSecBugs; R141, R232 có theo 11 CWE nhưng chỉ Semgrep; R015, R122 có McNemar nhưng là Semgrep so với phương pháp dùng mô hình học máy; Nhi-R179 chỉ có 3 nhóm mật mã. | R005, R006, R010, R015, R050, R122, R141, R232, Nhi-R179 | 9 | Mạnh | Rẻ | Mở rộng |
+| G3 | GAP-T | Trong 9 paper, 6 paper có chạy Semgrep và không paper nào ghi dùng `p/java`: R122 dùng `p/owasp-top-ten`, R232 dùng luật mặc định, R006, R010, R015, R141 không ghi bộ luật. | R006, R010, R015, R122, R141, R232 | 6 | Mạnh | Rẻ | Mở rộng |
+| G4 | GAP-D | Trong 9 paper, 5 paper tự nêu OWASP Benchmark là dữ liệu tổng hợp hoặc cố định, có thể không phản ánh mã thật. R006 giải quyết một phần (thêm 165 CVE thật). | R010, R050, R122, R141, Nhi-R179 | 5 | Mạnh | Đắt | Không (đổi P) |
 
-Chi tiết số trang: `Phuc/SLR/evidence-table.md`, mục GAP.
+G1–G3 là điều nhóm rút ra khi đối chiếu bảng evidence. G4 là hạn chế do chính các paper nêu.
+
+### Căn cứ trang
+
+Số trang đếm theo file PDF. "—" là paper không được đếm ở gap đó.
+
+| Paper | G1 | G2 | G3 | G4 |
+|---|---|---|---|---|
+| R005 Lavens 2022 | tr.10 | tr.5 | — | — |
+| R006 Li 2023 | — (có cả hai, Hình 3, tr.5) | Hình 5, tr.6 | tr.3 | — (một phần: 165 CVE thật, tr.3) |
+| R010 Koterba 2026 | — (có cả hai, Bảng 4, tr.17) | Bảng 4, tr.17 | tr.6 | tr.17–18 |
+| R015 Feng 2026 | tr.5–6 | tr.5, Bảng 7 tr.6 | tr.4 | — |
+| R050 Ciavatta 2025 | tr.19 | tr.21–31 | — (không chạy Semgrep) | tr.14 |
+| R122 Li 2026 | tr.10 | tr.11–12 | tr.10 | tr.15 |
+| R141 Munson 2025 | tr.4 | Bảng IV, tr.7 | tr.4 | tr.8 |
+| R232 Xiong 2026 | tr.6 | Hình 5, tr.11 | tr.6 | — |
+| Nhi-R179 Zhang 2023 | tr.8 | Bảng 9, tr.10 | — (không chạy Semgrep) | tr.13 |
+
+### Đối chiếu mã gap của từng người
+
+| Nhóm | Phúc (N = 8) | Nhi (N = 3) | Phương (N = 3) | Tùng (N = 6) | Khoa (N = 3) |
+|---|---|---|---|---|---|
+| G1 | G1 | G1 | G1 | G1 | K1 |
+| G2 | G2 | G2 | G2 | G2 | K3 |
+| G3 | G3 | G3 (đếm lại) | G3 | G3 | K2 |
+| G4 | G4 | G4 (đếm lại) | đưa vào Threats | G4 | K4 |
+
+Nhi: G3 và G4 được đếm lại theo định nghĩa chung. G3 chỉ tính paper có chạy Semgrep. G4 chỉ tính paper tự nêu dữ liệu tổng hợp hoặc cố định.
+
+Bảng GAP của từng người: [Phúc](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/main/Phuc/SLR/evidence-table.md) · [Nhi](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/yennhi2603-patch-1/Nhi/SLR/evidence-table.md) · [Phương](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/rbl1/phuong-acm/Phuong/SLR/evidence-table.md) · [Tùng](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/rbl1/tung-openalex/Tung/SLR/evidence-table.md) · [Khoa](https://github.com/phuc220204/RT-SWT302-W3-01-nhom1/blob/rbl1/khoa-s2/Khoa/SLR/evidence-table.md)
 
 ## Khả thi (Bước 3) — chấm sơ bộ
 
@@ -29,7 +60,7 @@ Chi tiết số trang: `Phuc/SLR/evidence-table.md`, mục GAP.
 
 ## Đề xuất 1 GAP cho buổi review
 
-**G1 (GAP-C), đo theo G2 và cố định cấu hình theo G3.** Lý do: gap mạnh (6/8 paper), khớp gap ban đầu nên không phải đổi RQ, dữ liệu và công cụ đều sẵn, làm xong trong Tuần 8–9. G4 đưa vào §7 Threats to Validity.
+**G1 (GAP-C), đo theo G2 và cố định cấu hình theo G3.** Lý do: gap mạnh (7/9 paper), khớp gap ban đầu nên không phải đổi RQ (G2 có số đếm cao hơn nhưng là cách đo của cùng phép so sánh này), dữ liệu và công cụ đều sẵn, làm xong trong Tuần 8–9. G4 đưa vào §7 Threats to Validity.
 
 **RQ giữ nguyên.** O đo bằng số: precision, recall, F1 tổng và theo 11 CWE; McNemar trên cặp đúng/sai từng ca.
 
@@ -38,4 +69,6 @@ Chi tiết số trang: `Phuc/SLR/evidence-table.md`, mục GAP.
 ## Câu hỏi cho cô (thứ 3)
 
 1. Chọn G1 làm gap chính, G2 + G3 làm phần mở rộng có được không, hay phải tách mỗi RQ một gap?
-2. Bảng trắng ghi "Contributor GitHub ≤10 → NEXT": nghĩa là gì?
+2. Sau khi gộp và bỏ trùng, nhóm có 9 paper, dưới mục tiêu 12. Nhóm có cần tìm bổ sung không, và nên mở rộng theo hướng nào?
+3. G1–G3 rút ra từ việc đối chiếu bảng, không phải câu hạn chế do paper tự viết. Cách đếm này có được chấp nhận không?
+4. Bảng trắng ghi "Contributor GitHub ≤10 → NEXT": nghĩa là gì?

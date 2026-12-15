@@ -1,6 +1,6 @@
 # Evidence Table gộp — Nhóm 1 BL3W — RQ SP27-W3-01
 
-PL: Phúc. Cập nhật: 2026-12-14. **Trạng thái: mới có phần của Phúc**, chờ Nhi, Phương, Tùng, Khoa mở PR.
+PL: Phúc. Cập nhật: 2026-12-15. **Trạng thái: đã gộp đủ 5 người, N = 9 sau khi bỏ trùng.** Phần của Nhi, Phương, Tùng, Khoa lấy từ nhánh PR của từng người, chưa merge vào `main`.
 
 ## Cách gộp
 
@@ -12,11 +12,13 @@ PL: Phúc. Cập nhật: 2026-12-14. **Trạng thái: mới có phần của Ph�
 | Nguồn | Người | Số bài INCLUDE | Đã gộp |
 |---|---|---|---|
 | Google Scholar + snowball R006 | Phúc | 8 | ✔ |
-| IEEE Xplore | Nhi | | |
-| ACM Digital Library | Phương | | |
-| OpenAlex | Tùng | | |
-| Semantic Scholar | Khoa | | |
-| **Tổng sau bỏ trùng** | | | |
+| IEEE Xplore + snowball | Nhi | 3 (2 + 1) | ✔ |
+| ACM Digital Library + snowball | Phương | 3 | ✔ |
+| OpenAlex + snowball | Tùng | 6 (5 + 1) | ✔ |
+| Semantic Scholar + snowball | Khoa | 3 | ✔ |
+| **Tổng sau bỏ trùng** | | **9** (23 lượt − 14 lượt trùng) | |
+
+**9 paper, dưới mục tiêu 12.** Cần báo cô trước khi tìm bổ sung (mục 4 ở trên).
 
 ## Bảng
 
@@ -30,8 +32,24 @@ PL: Phúc. Cập nhật: 2026-12-14. **Trạng thái: mới có phần của Ph�
 | Phúc · Google Scholar | **R122**<br>Li, *A Collaborative Software Vulnerability Detection Method Based on Large Language Models and Static Analysis*, 2026, Computers and Artificial Intelligence<br>[10.70267/cai.v3n8.6076](https://doi.org/10.70267/cai.v3n8.6076) | Semgrep 1.177.0, bộ luật p/owasp-top-ten; DeepSeek (deepseek-chat) (tr.10). Không có SpotBugs | OWASP Benchmark v1.2 (Java): 2.740 ca, gồm 1.415 có lỗ hổng và 1.325 an toàn, 11 CWE (Bảng 3, tr.9); tập con 500 ca (tr.10) | Precision, recall, F1, FPR (tr.5); McNemar, bootstrap 95% CI (tr.12) | Semgrep + DeepSeek so với Semgrep chạy riêng và LLM chạy riêng (tr.11) | 2.740 ca (Bảng 6, tr.11): **Semgrep P 65,7%, R 70,3%, F1 0,679, FPR 39,2%**<br>Semgrep + DeepSeek: P 84,8%, R 68,3%, F1 0,757 | N/A | OWASP Benchmark là dữ liệu tổng hợp (tr.15); chỉ một công cụ, một LLM, một ngôn ngữ (tr.15); so với LLM chạy riêng chưa công bằng về token (tr.15) | P (dữ liệu) · Đạt — OWASP Benchmark v1.2, Java, 2.740 ca (tr.9).<br>I (SpotBugs + FindSecBugs) · Không đạt — Không có SpotBugs.<br>C (Semgrep) · Đạt — Semgrep 1.177.0, bộ luật p/owasp-top-ten (tr.10), khác p/java.<br>O (số đo) · Đạt — Precision 65,7%, recall 70,3%, F1 67,9%, FPR 39,2% (Bảng 6, tr.11).<br>Khớp RQ · 3/4 — Số của Semgrep trên đủ bộ dữ liệu, ghi rõ phiên bản và bộ luật. | **Cao** (4/4) |
 | Phúc · Google Scholar | **R141**<br>Munson và Gomez, *With a Little Help from My (LLM) Friends: Enhancing Static Analysis with LLMs to Detect Software Vulnerabilities*, 2025, LLM4Code 2025 (IEEE/ACM)<br>[10.1109/llm4code66737.2025.00008](https://doi.org/10.1109/llm4code66737.2025.00008) | Semgrep, không ghi phiên bản; GPT-4, GPT-4o mini, o1-preview, o1-mini, Claude 3.5 Sonnet (tr.4). Không có SpotBugs | OWASP Benchmark v1.2 (Java): 2.740 ca, gồm 1.415 có lỗ hổng và 1.325 an toàn, 11 CWE (tr.3) | TPR (tức recall), FPR, F1, accuracy, AUC (tr.5) | 5 LLM so với Semgrep chạy một mình (tr.5) | Bảng III (tr.6): **Semgrep recall 80,49%, FPR 39,09%, F1 74,15%**; precision: N/A<br>Tốt nhất là o1-mini: FPR 20,08%, accuracy 87,04% | N/A | Chỉ một benchmark, số CWE hạn chế, có thể không phản ánh lỗ hổng thật; LLM có thể đã học OWASP Benchmark (tr.8) | P (dữ liệu) · Đạt — OWASP Benchmark v1.2, Java, 2.740 ca (tr.3).<br>I (SpotBugs + FindSecBugs) · Không đạt — Không có SpotBugs.<br>C (Semgrep) · Đạt — Semgrep (tr.3–4). Không ghi phiên bản và bộ luật.<br>O (số đo) · Đạt — TPR (tức recall) 80,49%, FPR 39,09%, F1 74,15% (Bảng III, tr.6).<br>Khớp RQ · 3/4 — Số của Semgrep trên đủ bộ dữ liệu, trước khi thêm LLM. | **Cao** (3/4) |
 | Phúc · Google Scholar | **R232**<br>Xiong và Zhang, *Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering*, 2026, Proceedings of the ACM on Software Engineering (ISSTA)<br>[10.1145/3832100](https://doi.org/10.1145/3832100) | Semgrep 1.145.0, CodeQL 2.23.7, SonarQube Community 9.9.8, Joern 4.0.454, luật mặc định (tr.6)<br>Aider, OpenHands, SWE-agent với Claude Sonnet 4, DeepSeek Chat, GPT-5 (tr.7). Không có SpotBugs | OWASP Benchmark v1.2 (Java): 2.740 ca, gồm 1.415 có lỗ hổng và 1.325 an toàn (tr.6)<br>Vul4J 50 cảnh báo (tr.8); OSS-Fuzz 50 cảnh báo (tr.9) | Precision, recall, F1, FPR, accuracy (tr.11); FPR sau khi lọc (tr.12) | 4 công cụ SAST so với nhau (tr.11); 3 agent so với LLM thường (tr.7) | Bảng 2 (tr.11): **Semgrep P 56,3%, R 90,4%, F1 69,4%, FPR 74,8%**; F1 cao nhất là CodeQL 74,4%<br>SWE-agent + Claude Sonnet 4 giảm FPR từ 98,3% còn 6,3% (tr.12) | [Zenodo 10.5281/zenodo.18420284](https://doi.org/10.5281/zenodo.18420284) (tr.21) | LLM không tất định dù temperature bằng 0 (tr.19); mẫu Vul4J chỉ 50 cảnh báo, phần lớn do một người gán nhãn (tr.20); chưa so đầy đủ trên OSS-Fuzz (tr.20) | P (dữ liệu) · Đạt — OWASP Benchmark v1.2, Java, 2.740 ca (tr.6).<br>I (SpotBugs + FindSecBugs) · Không đạt — Không có SpotBugs.<br>C (Semgrep) · Đạt — Semgrep 1.145.0, luật mặc định (tr.6), khác p/java.<br>O (số đo) · Đạt — Precision 56,3%, recall 90,4%, F1 69,4%, FPR 74,8% (Bảng 2, tr.11).<br>Khớp RQ · 3/4 — Số của Semgrep trên đủ bộ dữ liệu, trước khi LLM lọc. | **Cao** (4/4) |
+| Nhi · IEEE Xplore | **Nhi-R179**<br>Zhang và cộng sự, *Automatic Detection of Java Cryptographic API Misuses: Are We There Yet?*, 2023, IEEE Transactions on Software Engineering<br>[10.1109/TSE.2022.3150302](https://doi.org/10.1109/TSE.2022.3150302) | FindSecBugs 1.10.1, plugin của SpotBugs (tr.6, tr.8); so với CogniCrypt, CryptoGuard, SonarQube, Xanitizer. Không có Semgrep | OWASP Benchmark v1.2 (Java): chỉ 975 trong 2.740 ca, thuộc 3 nhóm mật mã yếu, băm yếu, ngẫu nhiên yếu; gồm 477 ca dùng sai và 498 ca dùng đúng (tr.8)<br>Thêm CryptoBench và MUBench | Precision, recall, F1 (tr.8) | 5 công cụ trên cùng nhãn chuẩn (Bảng 9, tr.10) | Bảng 9 (tr.10), dòng Overall: **FindSecBugs P 100%, R 92%, F1 96%** | [NiSE-Virginia-Tech/TSE-2022](https://github.com/NiSE-Virginia-Tech/TSE-2022/) (tr.2) | CryptoBench và OWASP Benchmark là mã dựng sẵn, có thể không đại diện lỗi trong phần mềm thật (tr.13); kết quả giới hạn ở các dạng lỗi, công cụ và dữ liệu đã chọn (tr.13) | P (dữ liệu) · Đạt một phần — OWASP Benchmark v1.2, chỉ 975 ca nhóm mật mã (tr.8).<br>I (SpotBugs + FindSecBugs) · Đạt — FindSecBugs 1.10.1 (tr.8).<br>C (Semgrep) · Không đạt — Không có Semgrep.<br>O (số đo) · Đạt — Precision, recall, F1 (Bảng 9, tr.10).<br>Khớp RQ · 3/4 — Số của FindSecBugs cho nhóm mật mã, không đại diện cả benchmark. | **Cao** (4/4, theo phần chấm của Tùng) |
 
 ## Bài trùng giữa các nguồn
 
 | DOI | Nguồn tìm ra | Dòng giữ lại | Ghi chú chênh lệch |
 |---|---|---|---|
+| 10.1145/3611643.3616262 | Phúc R006, Khoa R211, Tùng R196, Phương R001 | R006 | Có hai bản PDF. Bản tác giả (Phương) ghi "v1.2" ở tr.3, Hình 3 ở tr.4; bản ACM (Phúc, Khoa, Tùng) không ghi phiên bản, Hình 3 ở tr.5. Số liệu giống nhau |
+| 10.1145/3832100 | Phúc R232, Khoa R194, Tùng R163, Phương R027 | R232 | Không lệch |
+| 10.1109/llm4code66737.2025.00008 | Phúc R141, Tùng R053, Nhi R010 | R141 | Bản PDF của Tùng có 8 trang, của Phúc và Nhi có 9 trang, nên số trang lệch 1 |
+| 10.70267/cai.v3n8.6076 | Phúc R122, Khoa R010, Tùng R051 | R122 | Không lệch |
+| 10.1145/3538969.3544416 | Phúc R005, Phương R003 | R005 | Không lệch |
+| 10.1016/j.infsof.2026.108213 | Phúc R010, Tùng R016 | R010 | Không lệch |
+| 10.1016/j.array.2026.101061 | Phúc R015, Tùng R041 | R015 | Không lệch |
+| 10.32604/cmc.2025.074566 | Phúc R050, Nhi R239 | R050 | Cả hai cùng ghi nhận Bảng 12 có TPR 0,97 khác recall 0,85 |
+
+Số lượt trùng bị bỏ: 3 + 3 + 2 + 2 + 1 + 1 + 1 + 1 = 14.
+
+**Quyết định lệch giữa các thành viên**
+
+- **Nhi-R179** (Zhang 2023): Nhi INCLUDE sau khi đọc toàn văn; Phúc EXCLUDE ở vòng 1 vì IC-P (mã R021), khi mới đọc tiêu đề và abstract. Nhóm nhận bài theo toàn văn: bài có chạy FindSecBugs trên một phần OWASP Benchmark v1.2 và báo kết quả riêng. R015 cũng chỉ dùng một phần benchmark (393 ca) và đã được nhận.
+- **Munson 2025, Koterba 2026:** Khoa đang để EC-A (mã R008, R282) vì lúc lọc chưa có PDF. Khoa cập nhật thì N vẫn là 9, vì cả hai bài đã có trong bảng.

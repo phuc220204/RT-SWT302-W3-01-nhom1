@@ -1,6 +1,6 @@
 # Kiểm chứng RQ — SP27-W3-01
 
-PL: Phúc. Tổng hợp từ `<Ten>/SLR/rq-check.md` của 5 người. **Trạng thái: mới có rq-check của Phúc.**
+PL: Phúc. Tổng hợp từ `<Ten>/SLR/rq-check.md` của 5 người. **Trạng thái: đã có rq-check của cả 5 người** (Nhi, Phương, Tùng, Khoa ở nhánh PR). Cả 5 cùng kết luận chưa có phản chứng.
 
 ## 1. RQ (nguyên văn trên thẻ) + PICO
 
@@ -12,7 +12,7 @@ Trên OWASP Benchmark v1.2 (Java), SpotBugs kết hợp Find Security Bugs khác
 
 ## 2. Bằng chứng làm nền
 
-Tóm tắt `rq-evidence-map.md`, N = [số paper sau gộp] (hiện 8 của Phúc).
+Tóm tắt `rq-evidence-map.md`, N = 9 paper sau khi gộp 5 nguồn và bỏ trùng.
 
 ## 3. Phản chứng tổng hợp mọi nguồn
 
@@ -61,7 +61,7 @@ Bảng gap đầy đủ: `gap-shortlist.md`. Gap RQ ban đầu rơi vào: **kh�
 
 - Gap A (GAP-C): G1. RQ lấp gap A: RQ hiện tại. Khác RQ ban đầu ở: không.
 - Lợi ích: xem `gap-shortlist.md`.
-- Vì sao gap còn trống: các bài so nhiều công cụ hoặc tập trung LLM, coi SAST chỉ là đối chứng (R010, R050, R122, R141, R232).
+- Vì sao gap còn trống: các bài so nhiều công cụ hoặc tập trung LLM, coi SAST chỉ là đối chứng (R010, R050, R122, R141, R232); Nhi-R179 chỉ xét nhóm lỗi dùng sai API mật mã.
 
 ## 6. Quyết định
 
