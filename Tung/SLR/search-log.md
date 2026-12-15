@@ -49,7 +49,7 @@ R054, R065 và R068 dùng tóm tắt tiếng Việt đã đánh dấu trong Exce
 | R024 | IEEE 11300153, OpenAlex không có PDF, Semantic Scholar CLOSED, CORE hết thời gian chờ. [Kho UGM](https://prisma.simaster.ugm.ac.id/karya_files/design-and-evaluation-of-a-secure-coding-approach-based-on-static-and-dynamic-testing-in-compliance-with-iso-27001-2022-standard-dcfcd07e645d245babe887e5e2daa016/65aa188b-6601-11f1-ae8a-e4434b0aa6de) yêu cầu khóa do chủ tài liệu cấp. |
 | R065 | Elsevier S0952197625034414, OpenAlex và Semantic Scholar không trả PDF, CORE không có kết quả. [Kho dữ liệu](https://github.com/w226688/HyVD-VP) không thay thế toàn văn. |
 
-Chưa gửi yêu cầu cho tác giả. Giữ ba dòng chờ trong file 03, không dùng làm bằng chứng. Khi có toàn văn, cập nhật quyết định, PRISMA và bảng Evidence.
+Chưa gửi yêu cầu cho tác giả. R011, R024 và R065 được ghi EXCLUDE theo EC-A ở vòng 2 vì chưa lấy được toàn văn. Khi có toàn văn, cập nhật quyết định, PRISMA và bảng Evidence.
 
 ## 5. Snowball một lượt
 
