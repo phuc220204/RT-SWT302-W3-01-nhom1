@@ -2,7 +2,7 @@
 
 **RQ:** Trên OWASP Benchmark v1.2 (Java), SpotBugs kết hợp Find Security Bugs khác Semgrep (bộ quy tắc p/java) thế nào về precision, recall và F1 khi phát hiện lỗ hổng?
 
-PL: Phúc. **Trạng thái: mới có 8 bài của Phúc.** ✔ = có đúng yếu tố, ◐ = có một phần, — = không có. Căn cứ trang ở `evidence-table-merged.md`.
+PL: Phúc. **Trạng thái: 9 bài, gộp từ 5 người.** ✔ = có đúng yếu tố, ◐ = có một phần, — = không có. Căn cứ trang ở `evidence-table-merged.md`.
 
 | Paper | P: OWASP Benchmark v1.2 | I: SpotBugs + FindSecBugs | C: Semgrep p/java | O: P, R, F1 | Gần RQ | Ứng viên phản chứng? | Người kiểm (RBL-2) |
 |---|---|---|---|---|---|---|---|
@@ -14,15 +14,16 @@ PL: Phúc. **Trạng thái: mới có 8 bài của Phúc.** ✔ = có đúng y�
 | Phuc-R122 | ✔ | — | ◐ (p/owasp-top-ten) | ✔ | 3/4 | | |
 | Phuc-R141 | ✔ | — | ◐ | ◐ (không precision) | 3/4 | | |
 | Phuc-R232 | ✔ | — | ◐ (luật mặc định) | ✔ | 3/4 | | |
+| Nhi-R179 | ◐ (975 ca nhóm mật mã) | ✔ | — | ✔ | 3/4 | | |
 
 ## Mỗi yếu tố có bài làm nền chưa?
 
 | Yếu tố | Số bài có (✔) | Bài làm nền |
 |---|---|---|
-| P | 7/8 | R006, R122, R232 |
-| I | 4/8 | R006, R050 |
-| C | 0/8 đúng `p/java` | R122, R232 (bộ luật khác) |
-| O | 5/8 | R122, R232 |
+| P | 7/9 | R006, R122, R232 |
+| I | 5/9 | R006, R050 |
+| C | 0/9 đúng `p/java` | R122, R232 (bộ luật khác) |
+| O | 6/9 | R122, R232 |
 
 ## Phân công kiểm ứng viên phản chứng (RBL-2)
 
