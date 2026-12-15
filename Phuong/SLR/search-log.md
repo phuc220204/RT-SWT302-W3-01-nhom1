@@ -47,7 +47,7 @@ The workbook records query totals and screening results, but does not document t
 
 ## Provenance and limitations
 
-This draft was transcribed from `03_final_included_ACM_v2.xlsx` in the project workspace. Nine of the ten full-text-assessed records currently have a PDF in `papers/`; six are excluded records and three are final INCLUDE records. R095 is still missing a local PDF. R107 is the one record marked EC-A in the workbook. Several excluded papers are represented by openly accessible author preprints rather than the final publisher version; verify against the version used in the workbook before relying on page-specific details.
+This draft was transcribed from `03_final_included_ACM_v2.xlsx` in the project workspace. All ten full-text-assessed records now have a PDF in `papers/`; seven are excluded records and three are final INCLUDE records. R095's PDF (SSRN preprint) was obtained on 2026-12-15 through a browser. R107 is the one record marked EC-A in the workbook. Several excluded papers are represented by openly accessible author preprints rather than the final publisher version; verify against the version used in the workbook before relying on page-specific details.
 
 | V2 record | Local PDF | Version/source note |
 |---|---|---|
@@ -59,7 +59,7 @@ This draft was transcribed from `03_final_included_ACM_v2.xlsx` in the project w
 | R040 | `Zhao_2026_Budget-Aware.pdf` | Author-hosted preprint |
 | R051 | `Zhou_2026_Hybrid-Testing.pdf` | Preprints.org version; verify it against the final DOI version |
 | R065 | `Liu_2023_Java-QA.pdf` | Author-hosted university PDF |
-| R095 | Missing | Only legal OA copy found: SSRN submitted version, DOI `10.2139/ssrn.7113580` (via OpenAlex, Unpaywall, Semantic Scholar on 2026-12-15; no arXiv/repository copy). Retrieval from `papers.ssrn.com` failed again on 2026-12-15 with a TLS connection reset (PowerShell and curl). Publisher version (Elsevier JSS) is paywalled. Pending: retry from another network/browser, otherwise handle as EC-A. |
+| R095 | `Altiero_2026_CWE-aware-Fusion.pdf` | SSRN submitted version (DOI `10.2139/ssrn.7113580`), the only legal OA copy listed by OpenAlex, Unpaywall and Semantic Scholar; the publisher version (Elsevier JSS, DOI `10.1016/j.jss.2026.113202`) is paywalled. Scripted download failed with a TLS reset; downloaded manually via browser on 2026-12-15. Full-text check confirms the V2 decision EXCLUDE — IC-P: OWASP Benchmark (Java 2,657 samples) is merged with CAPEC LLM, Juliet, CrossVul and CVEfixes into one Java benchmark and results are reported only per language/CWE family (Table 5 p.19; §6 pp.24–26). IC-I also not met: SpotBugs/FindSecBugs excluded because they need bytecode (§4.3 p.12; Table 6 p.20); Semgrep uses a broad set of rule packs, not `p/java` (§5.2 pp.20–21). Version caveat: preprint, not the final JSS version. |
 | R098 | `Li_2026_Top-CWEs.pdf` | Author-hosted university PDF |
 | R107 | Missing | Marked EC-A in the workbook; no full text was available during V2 screening |
 
